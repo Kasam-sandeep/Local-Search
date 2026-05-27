@@ -1,0 +1,6 @@
+{
+  "name": "LocalSearch Directory Platform",
+  "description": "An interactive local search and B2B/B2C multi-vendor digital directory platform with subscription tier ranking logic, admin moderation queues, and interactive technical specifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

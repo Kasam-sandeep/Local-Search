@@ -1,0 +1,6 @@
+# This .gcloudignore file instructs gcloud which files to upload to Cloud Build/Run.
+# We must NOT ignore the 'dist/' folder because it contains our production build assets.
+.gcloudignore
+.git
+.gitignore
+node_modules/

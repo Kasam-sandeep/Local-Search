@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Business Listing",
+      "description": "A local B2B or B2C business listing entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subCategoryId": { "type": "string" },
+        "description": { "type": "string" },
+        "address": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "city": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "website": { "type": "string" },
+        "hours": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "tier": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "name", "categoryId"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Review comment left by searchers on a listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "listingId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "listingId", "userName", "rating", "comment"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Inquiry message sent to a business listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "listingId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "listingId", "userName", "message"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Prime subscription transaction payment receipts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "businessId", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "listings": {
+      "schema": "Listing",
+      "description": "Collection of local business listings"
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Collection of business listing reviews"
+    },
+    "inquiries": {
+      "schema": "Inquiry",
+      "description": "Collection of customer inquiries"
+    },
+    "transactions": {
+      "schema": "Transaction",
+      "description": "Collection of payment receipts"
+    }
+  }
+}
